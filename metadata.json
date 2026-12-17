@@ -1,0 +1,8 @@
+{
+  "name": "Love Astro Guide",
+  "description": "Love Astro Guide - Love, Marriage, Career & Vedic Astrology Guidance by Pandit Sarwan Ji.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

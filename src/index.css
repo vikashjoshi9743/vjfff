@@ -1,0 +1,665 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #FAF8F3;
+    --bg-secondary: #F3EEE4;
+    --bg-card: #FFFFFF;
+    --color-purple-primary: #5B3FA8;
+    --color-purple-deep: #3B246B;
+    --color-gold: #B88A2A;
+    --color-gold-light: #D8B45A;
+    --text-main: #241B2F;
+    --text-secondary: #6F6578;
+    --color-border: #E7DED0;
+    --text-hero: clamp(1.95rem, 4vw, 3.5rem);
+    --text-h2: clamp(1.6rem, 2.8vw, 2.45rem);
+    --text-h3: clamp(1.15rem, 1.8vw, 1.5rem);
+    --text-body: clamp(0.95rem, 0.25vw + 0.9rem, 1.0625rem);
+  }
+
+  html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FAF8F3;
+    color: #241B2F;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  img {
+    max-width: 100%;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  input, select, textarea {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #5B3FA8;
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  a,
+  [role="button"],
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled) {
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  button:not(:disabled):active,
+  a:active,
+  [role="button"]:active,
+  input[type="submit"]:not(:disabled):active,
+  input[type="button"]:not(:disabled):active {
+    scale: 0.975;
+    transition-duration: 70ms !important;
+  }
+
+  h1, h2, h3, .font-vedic {
+    font-family: 'Noto Serif Devanagari', 'Cinzel', Georgia, serif;
+  }
+
+  .font-cinzel {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  html[lang="pa"] body {
+    font-family: 'Noto Sans Gurmukhi', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[lang="pa"] h1,
+  html[lang="pa"] h2,
+  html[lang="pa"] h3,
+  html[lang="pa"] .font-vedic {
+    font-family: 'Noto Sans Gurmukhi', 'Noto Serif Devanagari', Georgia, serif;
+  }
+}
+
+.site-container {
+  width: 100%;
+  max-width: min(1280px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(0.75rem, 3vw, 2rem);
+  padding-right: clamp(0.75rem, 3vw, 2rem);
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Custom subtle cosmic animations with GPU acceleration */
+@keyframes celestial-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes celestial-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Dedicated 45–60s 9 Graha continuous circular orbit */
+@keyframes graha-orbit-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes graha-orbit-counter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.03); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-graha-chakra {
+  animation: graha-orbit-rotate 52s linear infinite;
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.animate-graha-counter {
+  animation: graha-orbit-counter 52s linear infinite;
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.animate-celestial-slow {
+  animation: celestial-spin-slow 100s linear infinite;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.animate-celestial-reverse {
+  animation: celestial-spin-reverse 100s linear infinite;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 6s ease-in-out infinite;
+  transform: translate3d(0, 0, 0);
+}
+
+.animate-twinkle-1 { animation: star-twinkle 3s ease-in-out infinite; transform: translate3d(0, 0, 0); }
+.animate-twinkle-2 { animation: star-twinkle 4.5s ease-in-out infinite 1s; transform: translate3d(0, 0, 0); }
+.animate-twinkle-3 { animation: star-twinkle 5s ease-in-out infinite 2s; transform: translate3d(0, 0, 0); }
+
+/* Warm Sunset Sunlight & Sun Ray Breathing Effect (20s-24s calm meditative cycle, pure transform & opacity) */
+@keyframes sunset-sunlight-breathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes sunset-rays-shimmer {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.98) rotate(0deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02) rotate(1.5deg);
+  }
+}
+
+.animate-sunset-sunlight {
+  animation: sunset-sunlight-breathe 20s ease-in-out infinite;
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.animate-sunset-rays {
+  animation: sunset-rays-shimmer 24s ease-in-out infinite;
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Page entry subtle fade animation (pure opacity, zero layout shift) */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter-fade {
+  animation: pageFadeIn 0.14s ease-out forwards;
+  will-change: opacity;
+}
+
+/* Universal smooth 3D cosmic orbital rotations with hardware acceleration */
+@keyframes cosmic-orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cosmic-orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-cosmic-orbit {
+  animation-name: cosmic-orbit-cw;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.animate-cosmic-counter {
+  animation-name: cosmic-orbit-ccw;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Realistic Cosmic Shooting Star / Comet Animation (Upper Left -> Lower Right)
+   Optimized: Pure GPU translate3d, rotate, and scaleX transforms — zero width reflow!
+   Cycle: 8.5s total (Travel: ~2.0s, Empty Space Pause: 6.5s)
+*/
+@keyframes cosmic-shooting-star {
+  0% {
+    transform: translate3d(-60px, -60px, 0) rotate(40deg) scaleX(0.1);
+    opacity: 0;
+  }
+  2% {
+    opacity: 0.85;
+    transform: translate3d(30px, 15px, 0) rotate(40deg) scaleX(0.7);
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(180px, 140px, 0) rotate(40deg) scaleX(1);
+  }
+  18% {
+    opacity: 0.95;
+    transform: translate3d(400px, 320px, 0) rotate(40deg) scaleX(1);
+  }
+  24% {
+    transform: translate3d(620px, 500px, 0) rotate(40deg) scaleX(0.5);
+    opacity: 0;
+  }
+  25.5% {
+    transform: translate3d(700px, 580px, 0) rotate(40deg) scaleX(0.1);
+    opacity: 0;
+    visibility: hidden;
+  }
+  100% {
+    transform: translate3d(700px, 580px, 0) rotate(40deg) scaleX(0.1);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.animate-shooting-star {
+  animation: cosmic-shooting-star 8.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  transform-origin: left center;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Performance Optimization: Disable all continuous hero cosmos animations on mobile devices (< 768px)
+   Eliminates background rendering churn, battery drain, and thermal load while maintaining pristine stationary visual quality.
+*/
+@media (max-width: 767px) {
+  #vedic-cosmos-hero-visual .animate-cosmic-orbit,
+  #vedic-cosmos-hero-visual .animate-cosmic-counter,
+  #vedic-cosmos-hero-visual .animate-sunset-sunlight,
+  #vedic-cosmos-hero-visual .animate-sunset-rays,
+  #vedic-cosmos-hero-visual .animate-shooting-star {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Pause animations for reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    scale: none !important;
+  }
+
+  #vedic-cosmos-hero-visual,
+  #vedic-cosmos-hero-visual * {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-shooting-star,
+  .animate-cosmic-orbit,
+  .animate-cosmic-counter,
+  .animate-graha-chakra,
+  .animate-graha-counter,
+  .animate-celestial-slow,
+  .animate-celestial-reverse,
+  .animate-sunset-sunlight,
+  .animate-sunset-rays,
+  .animate-soft-pulse,
+  .animate-twinkle-1,
+  .animate-twinkle-2,
+  .animate-twinkle-3,
+  .animate-om-breath,
+  .ticker-track-animate {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Gold & Purple borders and gradients */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #3B246B 0%, #5B3FA8 40%, #B88A2A 80%, #D8B45A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ultra-Luxury Gold & Shimmer Styles */
+@keyframes royal-shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.royal-shimmer-btn {
+  background: linear-gradient(90deg, #3B246B 0%, #5B3FA8 25%, #B88A2A 50%, #5B3FA8 75%, #3B246B 100%);
+  background-size: 200% auto;
+  animation: royal-shimmer-sweep 7s linear infinite;
+  box-shadow: 0 8px 25px -5px rgba(91, 63, 168, 0.4), 0 0 0 1px rgba(216, 180, 90, 0.5);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), scale 0.08s ease-out, box-shadow 0.18s ease-out, opacity 0.16s ease-out;
+}
+
+.royal-shimmer-btn:active {
+  box-shadow: 0 4px 16px -4px rgba(91, 63, 168, 0.45), 0 0 12px rgba(216, 180, 90, 0.45);
+}
+
+.luxury-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(216, 180, 90, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(91, 63, 168, 0.07), 0 0 0 1px rgba(231, 222, 208, 0.5);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease-out, box-shadow 0.2s ease-out;
+}
+
+@media (hover: hover) {
+  .royal-shimmer-btn:hover {
+    animation-duration: 2.5s;
+    box-shadow: 0 12px 35px -5px rgba(91, 63, 168, 0.55), 0 0 20px rgba(216, 180, 90, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .luxury-card:hover {
+    border-color: #D8B45A;
+    box-shadow: 0 20px 45px -12px rgba(91, 63, 168, 0.15), 0 0 25px rgba(216, 180, 90, 0.22);
+    transform: translateY(-4px);
+  }
+}
+
+.gold-border {
+  border: 1px solid #E7DED0;
+}
+
+/* Desktop-only hover scaling to protect touch devices */
+@media (hover: hover) {
+  .gold-border-hover:hover {
+    border-color: #D8B45A;
+    box-shadow: 0 4px 20px rgba(184, 138, 42, 0.12);
+  }
+
+  .cosmic-card:hover {
+    border-color: #5B3FA8;
+    box-shadow: 0 10px 30px -10px rgba(91, 63, 168, 0.15), 0 0 15px rgba(184, 138, 42, 0.08);
+  }
+}
+
+.cosmic-card {
+  background: #FFFFFF;
+  border: 1px solid #E7DED0;
+  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #E7DED0;
+  border-radius: 9999px;
+}
+/* Announcement Ticker Continuous Smooth GPU Marquee */
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track-animate {
+  display: flex;
+  flex-shrink: 0;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: layout paint;
+  animation: ticker-scroll 52s linear infinite;
+  -webkit-animation: ticker-scroll 52s linear infinite;
+}
+
+/* Pause on hover so the user can easily read without motion */
+#global-announcement-ticker:hover .ticker-track-animate,
+.ticker-track-animate:hover {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 640px) {
+  .ticker-track-animate {
+    animation-duration: 62s;
+    -webkit-animation-duration: 62s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track-animate {
+    animation: none !important;
+    -webkit-animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Clean hidden scrollbars for horizontal filter strips on mobile */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle meditative Om breathing aura animation */
+@keyframes om-breathing {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(216, 180, 90, 0.25), 0 0 20px rgba(91, 63, 168, 0.15);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 24px rgba(216, 180, 90, 0.55), 0 0 35px rgba(91, 63, 168, 0.35);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(216, 180, 90, 0.25), 0 0 20px rgba(91, 63, 168, 0.15);
+  }
+}
+
+.animate-om-breath {
+  animation: om-breathing 4s ease-in-out infinite;
+}
+
+/* Global Premium Service Marquee Seamless Continuous Scroll */
+@keyframes service-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.service-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: layout paint;
+  animation: service-marquee-scroll 55s linear infinite;
+}
+
+/* Desktop Hover Pause */
+@media (hover: hover) {
+  .service-marquee-container:hover .service-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Tablet Speed Tuning (65s) */
+@media (max-width: 1024px) {
+  .service-marquee-track {
+    animation-duration: 65s;
+  }
+}
+
+/* Mobile Speed Tuning (75s) */
+@media (max-width: 768px) {
+  .service-marquee-track {
+    animation-duration: 75s;
+  }
+}
+
+/* Accessibility: Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .service-marquee-container {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .service-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    padding-bottom: 12px !important;
+  }
+
+  .service-marquee-track > div {
+    scroll-snap-align: start;
+  }
+}
+
+/* Smooth Ken Burns motion for Visual Story previews */
+@keyframes kenburns-pan-zoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.kenburns-stage {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.kenburns-running {
+  animation: kenburns-pan-zoom 10s ease-in-out infinite;
+}
+
+.kenburns-paused {
+  animation: kenburns-pan-zoom 10s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns-running,
+  .kenburns-paused {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Orphan-free editorial headings */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+
+
+
